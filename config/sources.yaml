@@ -1,0 +1,76 @@
+# Kırgızistan yerel yönetimleri veri seti — kaynak konfigürasyonu
+# Canlı doğrulanmış uçlar (2026-11-28): stat.gov.kg, cbd.minjust.gov.kg/api/v1, mkk.gov.kg/wp-json
+
+http:
+  delay_seconds: 1.5
+  timeout_seconds: 60
+  max_attempts: 4
+  # Art arda bu kadar bağlantı hatası olursa kaynak durdurulur (IP engeli koruması)
+  max_consecutive_failures: 8
+  # Kaynak bazlı gecikme (sn). stat.gov.kg toplu indirmede agresif kısıtlıyor.
+  per_source_delay:
+    stat: 6.0
+    cbd: 1.5
+    mkk: 1.5
+  user_agent: >-
+    Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+    (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36
+  accept_language: "ru,kg;q=0.9,en;q=0.7"
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  corpus_dir: data/corpus_md
+  manifest: data/raw/_manifest.jsonl
+
+limits:
+  max_content_chars: 400000
+  xlsx_max_rows: 3000
+  xlsx_max_cols: 40
+
+stat:
+  # stat.kg TLS sertifikası geçersiz; kanonik alan adı stat.gov.kg
+  base_url: https://www.stat.gov.kg
+  file_extensions: [".pdf", ".xlsx", ".xls", ".docx", ".doc"]
+  soate_markers: ["соате", "soate", "классификатор системы обозначений"]
+  pages:
+    - {url: "/ru/klassifikatory/", lang: ru}
+    - {url: "/kg/klassifikatory/", lang: kg}
+    - {url: "/ru/statistika-po-regionam/", lang: ru}
+    - {url: "/ru/regionalnaya-statistika/", lang: ru}
+    - {url: "/ru/statistics/naselenie/", lang: ru}
+    - {url: "/kg/statistika-po-regionam/", lang: kg}
+
+cbd:
+  base_url: https://cbd.minjust.gov.kg
+  api_base: https://cbd.minjust.gov.kg/api/v1
+  lang: ru-ru
+  page_size: 25
+  max_pages_per_query: 10
+  # true → her belge için ayrıca GetDocument çağrısı (klassifikator/anahtar kelime
+  # zenginleştirmesi). Toplu koşuda istek sayısını yarıya indirmek için false.
+  fetch_detail: false
+  # GetDocuments POST gövdesinde kullanılacak alan adları
+  queries:
+    - {field: searchByTextRu, text: "местном государственном управлении и самоуправлении"}
+    - {field: searchByTextRu, text: "местное самоуправление"}
+    - {field: searchByTextRu, text: "айыл өкмөт"}
+    - {field: searchByTextRu, text: "жергиликтүү өз алдынча башкаруу"}
+    - {field: searchByTextRu, text: "муниципалдык"}
+    - {field: searchByTextRu, text: "местные государственные администрации"}
+    - {field: searchByTextRu, text: "айыл аймагы"}
+    - {field: searchByTextRu, text: "жер-түшүү"}
+    - {field: searchByTextRu, text: "шаардык кеңеш"}
+    - {field: searchByTextRu, text: "айылдык кеңеш"}
+    - {field: searchByTextRu, text: "аксакалдар соту"}
+    - {field: searchByTextRu, text: "коммуналдык менчик"}
+
+mkk:
+  base_url: https://mkk.gov.kg
+  per_page: 100
+  max_pages: 10
+  endpoints: [posts, pages]
+  # Başlıkta bu kalıplar geçiyorsa duyuru "vacancy_announcement" olarak sınıflanır
+  vacancy_patterns: ["вакансия", "вакансиялык", "сынак", "конкурс", "тестирлөө", "конкурстун"]
+  # İçerikteki ek dosyalardan indirilecek uzantılar
+  file_extensions: [".pdf", ".docx", ".doc"]

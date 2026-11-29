@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------- Ortam
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+logs/
+
+# ---------------------------------------------------------------- Büyük veri
+# Ham indirmeler, üretilen korpus ve veri setleri GitHub'a girmez;
+# bunlar Hugging Face'e yüklenir. (Toplam ~450 MB)
+data/raw/
+data/corpus_md/
+data/processed/*.jsonl
+data/external/*.jsonl
+
+# Akademik literatür Q&A seti (180 kayıt, 95 KB) master setin sıfırdan
+# yeniden üretilebilmesi için sürüm kontrolünde KALIR.
+!data/external/evren_veriseti.jsonl
+
+# ---------------------------------------------------------- Grafik çıktıları
+# Etkileşimli grafik ve ara çıkarım dosyaları büyük; yalnızca insan okunur
+# özet raporu sürüm kontrolünde kalır.
+graphify-out/*
+!graphify-out/GRAPH_SUMMARY.md
+
+# --------------------------------------------------- Yükleme paketi (üretilen)
+# Hugging Face yüklemesi için kopyalanan dosyalar; kaynakları yukarıda.
+dist/
+
+# ---------------------------------------------------------------- Notlar
+# Sürüm kontrolünde KALANLAR (bilinçli):
+#   code        scripts/ schemas/ tests/ config/
+#   raporlar    README.md HUGGINGFACE_README.md
+#   istatistik  data/processed/*_stats.json
+#               graphify-out/GRAPH_SUMMARY.md
+#   akademik    data/external/evren_veriseti.jsonl  (yeniden üretim girdisi)
+# Doğrulama: python scripts/verify_gitignore.py

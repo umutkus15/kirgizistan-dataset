@@ -1,0 +1,20 @@
+{
+  "total": 3479,
+  "by_category": {
+    "settlement": 1123,
+    "ayil": 920,
+    "agency_doc": 649,
+    "soate_code": 313,
+    "agency_unit": 171,
+    "rayon": 142,
+    "legal_doc": 74,
+    "city": 31,
+    "legal_unit": 26,
+    "oblast": 24,
+    "national": 6
+  },
+  "merged_multi_answer_questions": 30,
+  "with_citations": true,
+  "generated_before_dedup": 3758,
+  "unique_questions": 3479
+}

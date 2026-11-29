@@ -1,0 +1,1 @@
+"""Ortak kütüphane paketi."""

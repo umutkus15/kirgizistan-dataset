@@ -1,0 +1,107 @@
+{
+  "master_total": 3659,
+  "origin": {
+    "academic": 180,
+    "graph": 3479
+  },
+  "split_sizes": {
+    "train": 3293,
+    "validation": 183,
+    "test": 183
+  },
+  "split_ratios": {
+    "train": 0.9,
+    "validation": 0.05,
+    "test": 0.05
+  },
+  "seed": 42,
+  "requested_ratios": {
+    "train": 0.9,
+    "val": 0.05,
+    "test": 0.05
+  },
+  "dedupe": {
+    "academic_input": 180,
+    "graph_input": 3479,
+    "academic_dropped_duplicate": 0,
+    "graph_dropped_duplicate": 0,
+    "merged_total": 3659
+  },
+  "malformed_lines": {
+    "academic": 0,
+    "graph": 0
+  },
+  "per_family": {
+    "agency": {
+      "total": 820,
+      "train": 738,
+      "validation": 41,
+      "test": 41
+    },
+    "ayil": {
+      "total": 921,
+      "train": 829,
+      "validation": 46,
+      "test": 46
+    },
+    "city": {
+      "total": 31,
+      "train": 27,
+      "validation": 2,
+      "test": 2
+    },
+    "legal": {
+      "total": 100,
+      "train": 90,
+      "validation": 5,
+      "test": 5
+    },
+    "national": {
+      "total": 9,
+      "train": 7,
+      "validation": 1,
+      "test": 1
+    },
+    "oblast": {
+      "total": 21,
+      "train": 19,
+      "validation": 1,
+      "test": 1
+    },
+    "other": {
+      "total": 28,
+      "train": 26,
+      "validation": 1,
+      "test": 1
+    },
+    "rayon": {
+      "total": 128,
+      "train": 116,
+      "validation": 6,
+      "test": 6
+    },
+    "relation": {
+      "total": 165,
+      "train": 149,
+      "validation": 8,
+      "test": 8
+    },
+    "settlement": {
+      "total": 1123,
+      "train": 1011,
+      "validation": 56,
+      "test": 56
+    },
+    "soate_code": {
+      "total": 313,
+      "train": 281,
+      "validation": 16,
+      "test": 16
+    }
+  },
+  "leakage_check": "passed",
+  "sources": {
+    "academic": "data/external/evren_veriseti.jsonl",
+    "graph": "data/processed/kirgizistan_qa_graph.jsonl"
+  }
+}

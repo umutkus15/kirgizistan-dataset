@@ -1,0 +1,29 @@
+# Satır sonu normalizasyonu: depoda daima LF sakla, checkout'ta platforma bırak
+* text=auto eol=lf
+
+# ---------------------------------------------------------------- İkili dosyalar
+# Bu dosyalara ASLA metin dönüşümü uygulanmamalı; aksi hâlde bozulurlar
+# (ör. PDF'in xref ofsetleri, DOCX/XLSX ZIP yapısı).
+*.pdf   binary
+*.docx  binary
+*.doc   binary
+*.xlsx  binary
+*.xls   binary
+*.zip   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+
+# ---------------------------------------------------------------- Metin dosyaları
+*.py     text eol=lf
+*.md     text eol=lf
+*.yaml   text eol=lf
+*.yml    text eol=lf
+*.json   text eol=lf
+*.jsonl  text eol=lf
+*.ini    text eol=lf
+*.txt    text eol=lf
+*.gitignore text eol=lf
+
+# Dil algılamasını belgeleme amaçlı sabitle
+*.jsonl linguist-language=JSONL
